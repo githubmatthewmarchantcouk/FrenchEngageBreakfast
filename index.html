@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8x8 VCC Chat Phone Mockup</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --phone-width: 390px;
+      --phone-height: 800px;
+      --bezel: #0f1012;
+      --frame: #1a1b1f;
+      --screen-bg: #f4f6fb;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --card-border: rgba(0, 0, 0, 0.06);
+      --text: #111827;
+      --muted: #4b5563;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at 50% 20%, #eef2f7 0%, #d7dee8 42%, #c9d1dc 100%);
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .phone {
+      position: relative;
+      width: var(--phone-width);
+      height: var(--phone-height);
+      border-radius: 44px;
+      background:
+        linear-gradient(145deg, #1b1d21 0%, #0d0e10 50%, #1a1c21 100%);
+      padding: 13px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.32),
+        0 6px 18px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+        inset 0 0 0 3px rgba(0, 0, 0, 0.25);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 38px;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
+      pointer-events: none;
+    }
+
+    .phone::after {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 26px;
+      right: 26px;
+      height: 20px;
+      border-radius: 0 0 22px 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .side-button {
+      position: absolute;
+      right: -4px;
+      width: 4px;
+      background: #23252a;
+      border-radius: 0 3px 3px 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.03);
+    }
+
+    .side-button.power {
+      top: 180px;
+      height: 92px;
+    }
+
+    .side-button.volume-up {
+      left: -4px;
+      right: auto;
+      top: 150px;
+      height: 54px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .side-button.volume-down {
+      left: -4px;
+      right: auto;
+      top: 214px;
+      height: 84px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 31px;
+      background:
+        linear-gradient(180deg, #fbfcfe 0%, #f5f7fb 30%, #f0f3f8 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, 0.09),
+        inset 0 10px 30px rgba(255, 255, 255, 0.22);
+      isolation: isolate;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 154px;
+      height: 30px;
+      border-radius: 18px;
+      background: #000;
+      z-index: 20;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.04),
+        0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .status-bar {
+      position: relative;
+      z-index: 15;
+      height: 44px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 18px 8px;
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .status-left,
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 88px;
+    }
+
+    .status-right {
+      justify-content: flex-end;
+    }
+
+    .signal {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 12px;
+    }
+
+    .signal span {
+      display: block;
+      width: 4px;
+      background: #111;
+      border-radius: 1px;
+      opacity: 0.95;
+    }
+
+    .signal span:nth-child(1) { height: 4px; opacity: 0.45; }
+    .signal span:nth-child(2) { height: 6px; opacity: 0.6; }
+    .signal span:nth-child(3) { height: 8px; opacity: 0.8; }
+    .signal span:nth-child(4) { height: 10px; }
+
+    .battery {
+      position: relative;
+      width: 25px;
+      height: 12px;
+      border: 1.8px solid #111;
+      border-radius: 3px;
+    }
+
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -3.8px;
+      top: 2.7px;
+      width: 2.4px;
+      height: 5px;
+      border-radius: 0 1px 1px 0;
+      background: #111;
+    }
+
+    .battery-level {
+      position: absolute;
+      left: 1.5px;
+      top: 1.5px;
+      bottom: 1.5px;
+      width: 72%;
+      border-radius: 1.5px;
+      background: #111;
+    }
+
+    .app-shell {
+      position: relative;
+      height: calc(100% - 44px);
+      padding: 20px 18px 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(86, 120, 255, 0.06), transparent 24%),
+        radial-gradient(circle at bottom right, rgba(111, 81, 255, 0.06), transparent 22%);
+    }
+
+    .content-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 18px;
+      min-height: 224px;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+
+    .content-card h1 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.2;
+      color: var(--text);
+      letter-spacing: -0.03em;
+    }
+
+    .content-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+      font-size: 14px;
+    }
+
+    .content-card .note {
+      margin-top: 14px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: rgba(243, 244, 248, 0.96);
+      color: #374151;
+      font-size: 13px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+    }
+
+    .dock-area {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+      height: 140px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .dock-glow {
+      position: absolute;
+      right: -22px;
+      bottom: -8px;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 98, 255, 0.16), rgba(124, 98, 255, 0.03) 45%, transparent 70%);
+      filter: blur(10px);
+      opacity: 0.8;
+    }
+
+    .fake-app-icon {
+      position: absolute;
+      right: 8px;
+      bottom: 2px;
+      width: 106px;
+      height: 106px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.72);
+      box-shadow:
+        0 12px 24px rgba(0,0,0,0.08),
+        inset 0 1px 0 rgba(255,255,255,0.4);
+      display: grid;
+      place-items: center;
+    }
+
+    .fake-app-icon::before {
+      content: "";
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #2ecc5d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .home-indicator {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 7px;
+      width: 138px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 30;
+      opacity: 0.9;
+    }
+
+    #__8x8-chat-button-container-script_58536888569b7ed31910661\.62917566 {
+      position: absolute;
+      right: 16px;
+      bottom: 20px;
+      z-index: 60;
+    }
+
+    #chat-widget-viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    #chat-widget-viewport > * {
+      pointer-events: auto;
+    }
+
+    .chat-widget-mounted {
+      position: absolute !important;
+      top: 12px !important;
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 12px !important;
+      width: calc(100% - 24px) !important;
+      min-width: calc(100% - 24px) !important;
+      max-width: calc(100% - 24px) !important;
+      height: calc(100% - 24px) !important;
+      max-height: calc(100% - 24px) !important;
+      z-index: 1000 !important;
+      border-radius: 24px !important;
+      overflow: hidden !important;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24) !important;
+    }
+
+    .chat-widget-mounted > *,
+    .chat-widget-mounted iframe,
+    .chat-widget-mounted div,
+    .chat-widget-mounted section {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    #chat-widget-viewport [style*="max-width"] {
+      max-width: 100% !important;
+    }
+
+    .chat-button-mounted {
+      position: absolute !important;
+      right: 16px !important;
+      bottom: 20px !important;
+      left: auto !important;
+      top: auto !important;
+      z-index: 60 !important;
+    }
+
+    iframe,
+    [id*="8x8"],
+    [class*="8x8"],
+    [class*="chat"] {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="phone">
+      <div class="side-button volume-up"></div>
+      <div class="side-button volume-down"></div>
+      <div class="side-button power"></div>
+
+      <div class="screen">
+        <div class="dynamic-island"></div>
+
+        <div class="status-bar">
+          <div class="status-left">
+            <span>9:41</span>
+          </div>
+
+          <div class="status-right">
+            <span>5G</span>
+            <div class="signal" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="battery" aria-hidden="true">
+              <div class="battery-level"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-shell">
+          <div id="chat-widget-viewport"></div>
+
+          <div class="content-card">
+            <h1>8x8 WhatsApp Chat Demo</h1>
+
+          </div>
+
+          <div class="dock-area" aria-hidden="true">
+            <div class="dock-glow"></div>
+            <div class="fake-app-icon"></div>
+          </div>
+
+          <div id="__8x8-chat-button-container-script_58536888569b7ed31910661.62917566"></div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="text/javascript">
+    (function(c, f, ef){
+        var typeofC = Object.prototype.toString.call(c);
+        var props = (typeofC === '[object Object]' && c) || {};
+        var cb = f || (typeofC === '[object Function]' && c);
+        var config = {
+            scriptUuid: "script_58536888569b7ed31910661.62917566",
+            tenant: "dWtzYWxlc2VuYWJsZW1lbnQ0NzgwMQ",
+            channelName: "EngageBrek",
+            channelUuid: "Pphl1KwLQLSnTWMZ06tIRQ",
+            domain: "https://vcc-eu5.8x8.com",
+            buttonContainerId: "__8x8-chat-button-container-script_58536888569b7ed31910661.62917566",
+            align: "right",
+            themeCustom: {
+                "chatBackgroundColor": "#dbd3cb"
+            },
+        };
+
+        var url = new URL("https://cloud8-cc-geo.8x8.com/vcc-chat-channels/public/webchat/discovery");
+        var params = { domain: config.domain, tenant: config.tenant, channelUuid: config.channelUuid };
+        url.search = new URLSearchParams(params).toString();
+        fetch(url)
+            .then(response => response.json())
+            .then(data => config.domain = !data.domain ? config.domain : data.domain)
+            .catch(error => console.warn('Failed to retrieve override domain, will continue using ', config.domain, error))
+            .finally(() => loadChat());
+
+        function loadChat() {
+            var se = document.createElement("script");
+            se.type = "text/javascript";
+            se.async = true;
+            se.src = props.loaderURL || (config.domain + "/CHAT/common/js/chatv3.js");
+            Object.keys(config).forEach(function (k) { se.dataset[k] = config[k] });
+            Object.keys(props).forEach(function (k) { se.dataset[k] = props[k] });
+
+            function handleInitEvent(e) {
+                var initFn = e.detail.init;
+                initFn(config, cb);
+                se.removeEventListener('init', handleInitEvent);
+            }
+
+            function handleErrorEvent(e) {
+                ef && ef(e);
+                se.removeEventListener('customerror', handleErrorEvent);
+            }
+
+            se.addEventListener('init', handleInitEvent);
+            se.addEventListener('customerror', handleErrorEvent);
+            var os = document.getElementsByTagName("script")[0];
+            os.parentNode.insertBefore(se, os);
+        }
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const viewport = document.getElementById('chat-widget-viewport');
+      const buttonContainer = document.getElementById('__8x8-chat-button-container-script_58536888569b7ed31910661.62917566');
+
+      function isInsidePhone(node) {
+        return !!(node && (viewport.contains(node) || buttonContainer.contains(node)));
+      }
+
+      function looksLikeChatWidget(el) {
+        if (!(el instanceof HTMLElement)) return false;
+        const text = ((el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
+        const style = window.getComputedStyle(el);
+        const hasIframe = !!el.querySelector('iframe');
+        const isFloating = style.position === 'fixed' || style.position === 'sticky';
+        return (hasIframe || /8x8|chat|launcher|widget|webchat|messenger/.test(text)) && isFloating;
+      }
+
+      function looksLikeButton(el) {
+        if (!(el instanceof HTMLElement)) return false;
+        if (el === buttonContainer || buttonContainer.contains(el)) return false;
+        const text = ((el.id || '') + ' ' + (el.className || '') + ' ' + (el.getAttribute('aria-label') || '')).toLowerCase();
+        const style = window.getComputedStyle(el);
+        const rect = el.getBoundingClientRect();
+        const smallish = rect.width <= 120 && rect.height <= 120;
+        return /8x8|chat|launcher|button/.test(text) && (style.position === 'fixed' || style.position === 'absolute') && smallish;
+      }
+
+      function mountNode(el) {
+        if (!(el instanceof HTMLElement) || isInsidePhone(el)) return;
+
+        if (looksLikeChatWidget(el)) {
+          viewport.appendChild(el);
+          el.classList.add('chat-widget-mounted');
+        } else if (looksLikeButton(el)) {
+          buttonContainer.appendChild(el);
+          el.classList.add('chat-button-mounted');
+        }
+      }
+
+      function scan() {
+        Array.from(document.body.children).forEach(mountNode);
+        Array.from(document.querySelectorAll('body *')).forEach(function (el) {
+          if (!isInsidePhone(el) && (looksLikeChatWidget(el) || looksLikeButton(el))) {
+            mountNode(el);
+          }
+        });
+      }
+
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          mutation.addedNodes.forEach(function (node) {
+            if (!(node instanceof HTMLElement)) return;
+            mountNode(node);
+            Array.from(node.querySelectorAll ? node.querySelectorAll('*') : []).forEach(mountNode);
+          });
+        });
+        scan();
+      });
+
+      observer.observe(document.body, { childList: true, subtree: true });
+
+      window.addEventListener('load', function () {
+        setTimeout(scan, 300);
+        setTimeout(scan, 1000);
+        setTimeout(scan, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>
